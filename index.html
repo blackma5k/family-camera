@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#ffd400">
+<title>Front Yard Camera · Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Archivo+Black&display=swap">
+<style>
+/* Draft B, Dec 2 2026: job-site look. Light page, dark text, big targets for older eyes. */
+:root{
+  --concrete:#e8e5de;  /* page */
+  --paper:#fbfaf6;     /* work-order cards */
+  --hivis:#ffd400;     /* hazard tape, buttons */
+  --orange:#e8571b;    /* step numbers */
+  --ink:#1c1c1a;       /* text */
+  --steel:#5b5f66;     /* secondary text */
+  --blueprint:#1f4a7a; /* links, focus */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 1.375rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,.num,.btn{font-family:"Archivo Black",Impact,system-ui,sans-serif;font-weight:400}
+
+/* the one bold element: hazard tape sign */
+.tape{height:22px;background:repeating-linear-gradient(-45deg,var(--hivis) 0 22px,var(--ink) 22px 44px)}
+.sign{background:var(--hivis);padding:30px 20px 34px;border-bottom:4px solid var(--ink)}
+.sign .inner{max-width:640px;margin:0 auto}
+.sign p.kicker{margin:0 0 6px;font-size:1.1rem;font-weight:700}
+h1{font-size:clamp(2.4rem,9vw,3.4rem);line-height:1;margin:0 0 14px;letter-spacing:-.01em}
+.sign p.sub{margin:0;font-size:1.3rem}
+
+main{max-width:640px;margin:0 auto;padding:30px 18px 60px}
+
+/* work-order steps (a true sequence, so numbered); tick boxes let them keep their place */
+ol{list-style:none;margin:0;padding:0}
+li.step{position:relative;margin:0 0 20px;padding:22px 22px 22px 96px;background:var(--paper);
+  border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+li.step.done{opacity:.62}
+.num{position:absolute;left:20px;top:22px;width:56px;height:56px;display:grid;place-items:center;
+  font-size:1.7rem;color:#fff;background:var(--orange);border:3px solid var(--ink);border-radius:50%}
+h2{font-size:1.5rem;line-height:1.15;margin:0 0 8px}
+li.step p{margin:0 0 12px}
+.hint{color:var(--steel);font-size:1.15rem}
+.tick{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:1.15rem;font-weight:700;cursor:pointer;color:var(--steel)}
+.tick input{width:30px;height:30px;accent-color:var(--orange);cursor:pointer;flex:none}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin:12px 0 0;padding:14px 18px;
+  font-size:1.3rem;text-decoration:none;color:var(--ink);background:var(--hivis);border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.stores .btn[hidden]{display:none}
+.other{display:block;margin:10px 0 0;font-size:1.05rem;color:var(--blueprint)}
+.address{display:block;margin:12px 0 0;padding:14px 16px;font:700 1.15rem/1.4 "Atkinson Hyperlegible",monospace;word-break:break-all;
+  background:#fff;border:2px dashed var(--ink)}
+.copied{background:var(--ink)!important;color:var(--hivis)!important}
+
+.help{margin:34px 0 0;padding:22px 22px 18px;background:#fff;border:4px solid var(--orange)}
+.help h2{color:var(--orange)}
+.help ul{margin:8px 0 0;padding-left:1.2em}
+.help li{margin:0 0 8px}
+footer{margin:30px 0 0;text-align:center;color:var(--steel);font-size:1rem}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--blueprint);outline-offset:4px}
+@media (max-width:420px){li.step{padding:90px 18px 20px}}
+.site-photo{position:relative;margin:0;background:var(--ink);border-bottom:4px solid var(--ink)}
+.site-photo img{display:block;width:100%;height:auto}
+@media (min-width:760px){.site-photo img{max-height:52vh;object-fit:cover;object-position:center 40%}}
+.site-photo figcaption{position:absolute;right:12px;bottom:12px;padding:6px 12px;font:700 1rem/1.2 "Atkinson Hyperlegible",sans-serif;
+  color:var(--ink);background:var(--hivis);border:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<figure class="site-photo">
+  <img src="art/front-yard.jpg" width="1079" height="608" alt="The front yard as the camera sees it: the driveway, trucks and trailers">
+  <figcaption>Front yard, as the camera sees it</figcaption>
+</figure>
+<header class="sign">
+  <div class="inner">
+    <p class="kicker">Front yard camera</p>
+    <h1>Watch the front yard from your phone</h1>
+    <p class="sub">Six steps. About ten minutes. You only do this once.</p>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<main>
+<ol>
+  <li class="step"><span class="num" aria-hidden="true">1</span>
+    <h2>Open Keaton's invite</h2>
+    <p>Keaton sends you an email from <b>Tailscale</b>. Open it and tap <b>Accept</b>.</p>
+    <p class="hint">No email? Check the junk folder, or text Keaton.</p>
+    <label class="tick"><input type="checkbox" data-k="c1">Done</label>
+  </li>
+
+  <li class="step"><span class="num" aria-hidden="true">2</span>
+    <h2>Get Tailscale and turn it on</h2>
+    <p>Tailscale is the safe private connection to Keaton's camera.</p>
+    <div class="stores">
+      <a class="btn" data-os="android" href="https://play.google.com/store/apps/details?id=com.tailscale.ipn" target="_blank" rel="noopener">Get Tailscale</a>
+      <a class="btn" data-os="ios" href="https://apps.apple.com/app/tailscale/id1470499037" target="_blank" rel="noopener">Get Tailscale</a>
+    </div>
+    <p style="margin-top:14px">Open it, sign in with the <b>same email</b>, tap <b>Allow</b>, and slide the switch to <b>ON</b>.</p>
+    <p class="hint">Leave it on. It barely uses battery.</p>
+    <label class="tick"><input type="checkbox" data-k="c2">Done</label>
+  </li>
+
+  <li class="step"><span class="num" aria-hidden="true">3</span>
+    <h2>Get the Home Assistant app</h2>
+    <p>This is the app that shows the camera.</p>
+    <div class="stores">
+      <a class="btn" data-os="android" href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android" target="_blank" rel="noopener">Get Home Assistant</a>
+      <a class="btn" data-os="ios" href="https://apps.apple.com/app/home-assistant/id1099568401" target="_blank" rel="noopener">Get Home Assistant</a>
+    </div>
+    <label class="tick"><input type="checkbox" data-k="c3">Done</label>
+  </li>
+
+  <li class="step"><span class="num" aria-hidden="true">4</span>
+    <h2>Enter Keaton's address</h2>
+    <p>Open Home Assistant. If it asks for a server, choose <b>Enter address manually</b> and paste this:</p>
+    <code class="address">http://server.tail2a39ff.ts.net:8123</code>
+    <button class="btn alt copy" type="button">Copy address</button>
+    <label class="tick"><input type="checkbox" data-k="c4">Done</label>
+  </li>
+
+  <li class="step"><span class="num" aria-hidden="true">5</span>
+    <h2>Log in</h2>
+    <p>Username: <b>familymask</b></p>
+    <p>Password: Keaton will text it to you.</p>
+    <p class="hint">If the app asks about your home network or location, tap <b>Skip</b> or <b>Not now</b>.</p>
+    <label class="tick"><input type="checkbox" data-k="c5">Done</label>
+  </li>
+
+  <li class="step"><span class="num" aria-hidden="true">6</span>
+    <h2>See the front yard</h2>
+    <p>The camera picture shows up right away. <b>Tap the picture</b> to watch it live.</p>
+    <p class="hint">Next time, just open Home Assistant. Nothing else to do.</p>
+    <label class="tick"><input type="checkbox" data-k="c6">Done</label>
+  </li>
+</ol>
+
+<section class="help" aria-labelledby="help-h">
+  <h2 id="help-h">Picture not showing?</h2>
+  <ul>
+    <li>Open <b>Tailscale</b> and make sure the switch is <b>ON</b>.</li>
+    <li>Close Home Assistant and open it again.</li>
+    <li>Still stuck? Text Keaton a photo of your screen.</li>
+  </ul>
+</section>
+<footer>Private camera for family only.</footer>
+</main>
+<script>
+(function(){
+  const ua=navigator.userAgent||'';const os=/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'android':'';
+  document.querySelectorAll('.stores').forEach(box=>{
+    if(!os)return;
+    box.querySelectorAll('[data-os]').forEach(a=>{a.hidden=a.dataset.os!==os});
+    const other=document.createElement('a');other.href='#';other.className='other';
+    other.textContent=os==='ios'?'Have an Android phone instead?':'Have an iPhone instead?';
+    other.onclick=e=>{e.preventDefault();box.querySelectorAll('[data-os]').forEach(a=>a.hidden=false);other.remove()};
+    box.appendChild(other);
+  });
+  document.querySelectorAll('[data-os="ios"]').forEach(a=>a.textContent+=' (App Store)');
+  document.querySelectorAll('[data-os="android"]').forEach(a=>a.textContent+=' (Google Play)');
+  // tick boxes remember progress on this phone
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  document.querySelectorAll('.tick input').forEach(c=>{
+    const k='fyc-'+c.dataset.k,li=c.closest('li');c.checked=get(k)==='1';li.classList.toggle('done',c.checked);
+    c.onchange=()=>{set(k,c.checked?'1':'0');li.classList.toggle('done',c.checked)};
+  });
+  const ADDR='http://server.tail2a39ff.ts.net:8123';
+  document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(ADDR)}catch(e){const t=document.createElement('textarea');t.value=ADDR;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+    const old=b.textContent;b.textContent='Copied! Now paste it in the app';b.classList.add('copied');
+    setTimeout(()=>{b.textContent=old;b.classList.remove('copied')},3500);
+  });
+})();
+</script>
+</body>
+</html>
